@@ -28,5 +28,7 @@ In addition to this, TinyIoC's "simplified inclusion" makes it useful for provid
 ### More Information ###
 
 [[Setup / Getting Started]]
+
 [[Registration / Lifetimes]]
+
 [[Resolution / Constructor and Property Injection]]
