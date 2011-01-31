@@ -2,6 +2,11 @@
 
 ### Registration API
 
+TinyIoC supports registration of concrete types, or registration of concrete implementations of interfaces/base classes:
+
+	container.Register<MyConcreteType>();
+	container.Register<IMyInterface, MyImplementation>();
+
 TinyIoC supports named and unnamed registrations:
 
 	container.Register<MyConcreteType>(); // Unnamed
@@ -21,5 +26,9 @@ By default TinyIoC uses the "greediest" constructor it can satisfy (i.e. the one
 	// This example forces this overload:
 	// public MyConcreteType(IMyInterface dependency, int property1, string property2)
 	container.Register<MyConcreteType>().UsingConstructor(() => new MyConcreteType(null as IMyInterface, 1, ""));
+
+Multiple implementations of the same baseclass/interface can be registered using RegisterMultiple. This can be useful if you have a marker interface/shared base class and you want to register multiple implementations to retrieve later using ResolveAll or using an IEnumerable dependency:
+
+	container.Register<IMyMarkerInterface>(new[] { typeof(MyImplementationClass1), typeof(MyImplementationClass2) });
 
 ### Lifetimes
