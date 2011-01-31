@@ -32,3 +32,19 @@ Multiple implementations of the same baseclass/interface can be registered using
 	container.Register<IMyMarkerInterface>(new[] { typeof(MyImplementationClass1), typeof(MyImplementationClass2) });
 
 ### Lifetimes
+
+By default TinyIoC will register concrete classes as multi-instance and interface registrations as singletons. This behavior can be overriden using the fluent API:
+
+	// By default we register concrete types as 
+	// multi-instance, and interfaces as singletons
+	container.Register<MyConcreteType>(); // Multi-instance
+	container.Register<IMyInterface, MyConcreteType>(); // Singleton 
+
+	// Fluent API allows us to change that behaviour
+	container.Register<MyConcreteType>().AsSingleton(); // Singleton
+	container.Register<IMyInterface, MyConcreteType>().AsMultiInstance(); // Multi-instance 
+
+If running on ASP.Net you can include TinyIoCAspNetExtensions.cs to get access to per-request lifetime. This is set using the same fluent API as above:
+
+	container.Register<MyConcreteType>().AsPerRequestSingleton();
+	container.Register<MyInterface, MyImplementation>().AsPerRequestSingleton();
