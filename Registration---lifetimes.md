@@ -20,7 +20,6 @@ By default TinyIoC uses the "greediest" constructor it can satisfy (i.e. the one
 
 	// This example forces this overload:
 	// public MyConcreteType(IMyInterface dependency, int property1, string property2)
-	container.Register<MyConcreteType>()
-	.UsingConstructor(() => new MyConcreteType(null as IMyInterface, 1, ""));
+	container.Register<MyConcreteType>().UsingConstructor(() => new MyConcreteType(null as IMyInterface, 1, ""));
 
 ### Lifetimes
