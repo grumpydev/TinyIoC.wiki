@@ -20,6 +20,10 @@ In addition to more "traditional" registration/setup, TinyIoC also provides a de
 	// the interface/base type and all the potential implementations:
 	container.AutoRegister(false);
 
+	// We can also provide an "autoregistration predicate" to tweak
+	// which types will / won't be registered:
+	container.AutoRegister(t => t != typeof(IMyExcludedInterface));
+
 AutoRegister can also be combined with "normal" registrations so autoregister can handle the majority of registrations but you can "override" specific registrations afterwards.
 
 For more information on the more traditional registration interface see [[Registration / Lifetimes]].
