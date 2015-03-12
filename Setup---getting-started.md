@@ -18,7 +18,7 @@ In addition to more "traditional" registration/setup, TinyIoC also provides a de
 	// By default we silently ignore duplicate implementations,
 	// but we can choose to throw a meaningful exception that contains
 	// the interface/base type and all the potential implementations:
-	container.AutoRegister(false);
+	container.AutoRegister(DuplicateImplementationActions.Fail);
 
 	// We can also provide an "autoregistration predicate" to tweak
 	// which types will / won't be registered:
