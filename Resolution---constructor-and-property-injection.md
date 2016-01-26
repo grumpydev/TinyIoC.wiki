@@ -1,5 +1,5 @@
 ## Resolution API
-
+```csharp
     // Basic named and unnamed resolution
     var instance = container.Resolve<MyConcreteType>(); // Unnamed
     instance = container.Resolve<MyConcreteType>("Name"); // Named
@@ -37,9 +37,9 @@
     container.Resolve<IMyInterface, MyType1>("MyType1"); // named registration
     container.Resolve<IMyInterface, MyType2>("MyType2"); // 2nd named registration
     IEnumerable<IMyInterface> myResolvedTypes = container.ResolveAll<IMyInterface>(); // Returns both registrations
-
+```
 ## Constructor Injection
-
+```csharp
     // By default we will use the "greediest" constructor
     // if we can..
     public Constructors(ITestInterface1 dependency, string value1, int value2)
@@ -74,9 +74,9 @@
         _Factory = factory;
         Prop1 = _Factory.Invoke("", new Dictionary<String, object> { { "stringProperty", "Testing" }, { "intProperty", 22 } });
     }
-
+```
 ## Property Injection
-
+```csharp
     // If constructor injection isn't possible/preferable we can also
     // use property injection.
     //
@@ -99,9 +99,9 @@
 
     var input = new TestClassPropertyDependencies();
     container.BuildUp(input); // Properties are now set
-
+```
 ## Child / Nested Containers
-
+```csharp
     // If we need to control scope or lifetime of particular
     // registrations we can use child containers.
     //
@@ -124,4 +124,4 @@
     // will DISPOSE ALL INSTANCES/SINGLETONS REGISTERED WITH IT if they
     // support IDisposable:
     child.Dispose(); // Disposes container and all disposable instances/singletons
-            
+```      
