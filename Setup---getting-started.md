@@ -1,7 +1,7 @@
 ## Setup / Getting Started
 
 In addition to more "traditional" registration/setup, TinyIoC also provides a default singleton implementation and "AutoRegister" for automatic discovery/registration of types.
-
+```csharp
 	// TinyIoC provides a lazyily constructed singleton
 	// version of itself if you want to use it.
 	var container = TinyIoCContainer.Current;
@@ -23,7 +23,7 @@ In addition to more "traditional" registration/setup, TinyIoC also provides a de
 	// We can also provide an "autoregistration predicate" to tweak
 	// which types will / won't be registered:
 	container.AutoRegister(t => t != typeof(IMyExcludedInterface));
-
+```
 AutoRegister can also be combined with "normal" registrations so autoregister can handle the majority of registrations but you can "override" specific registrations afterwards.
 
 For more information on the more traditional registration interface see [[Registration / Lifetimes]].
