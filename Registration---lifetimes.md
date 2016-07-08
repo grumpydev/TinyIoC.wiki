@@ -18,7 +18,7 @@ You can also specify a factory delegate, or an already constructed instance:
 	container.Register<MyConcreteType>((c,p) => MyConcreteType.GetNew());
 
 	// Specifying an already constructed instance
-	var inst = MyConcreteType.GetNew();
+	var instance = MyConcreteType.GetNew();
 	container.Register<IMyInterface, MyConcreteType>(instance); 
 
 By default TinyIoC uses the "greediest" constructor it can satisfy (i.e. the one with the most parameters), but this behavior can be overridden to a specific constructor during registration:
