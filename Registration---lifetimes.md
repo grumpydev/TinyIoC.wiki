@@ -48,3 +48,5 @@ If running on ASP.Net you can include TinyIoCAspNetExtensions.cs to get access t
 
 	container.Register<MyConcreteType>().AsPerRequestSingleton();
 	container.Register<MyInterface, MyImplementation>().AsPerRequestSingleton();
+
+Note that the _singleton _here does not mean a _global_ application lifetime singleton so don't confuse it with *AsSingleton()*. In this context, singleton means that instances registered this way will have a lifetime as a singleton only during a request and they will be destroyed after that.
